@@ -1,0 +1,1373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CineVerse — Premium Cinema Experience</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎬</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+/* ============================================================
+   DESIGN SYSTEM — Luxury Dark Cinema
+   ============================================================ */
+:root {
+  /* Palette */
+  --noir: #07060b;
+  --noir-2: #0e0d14;
+  --noir-3: #15141e;
+  --noir-4: #1c1b28;
+  --noir-5: #252435;
+  --crimson: #e2163b;
+  --crimson-dark: #b8102e;
+  --crimson-glow: rgba(226,22,59,0.25);
+  --amber: #e8a838;
+  --amber-soft: rgba(232,168,56,0.12);
+  --emerald: #34d399;
+  --emerald-soft: rgba(52,211,153,0.12);
+  --text-1: #f4f3f8;
+  --text-2: #a09fb3;
+  --text-3: #6b6a7e;
+  --text-4: #45445a;
+  --glass: rgba(14,13,20,0.75);
+  --glass-border: rgba(255,255,255,0.05);
+  --glass-border-hover: rgba(255,255,255,0.1);
+  /* Fonts */
+  --font-display: 'Cormorant Garamond', 'Georgia', serif;
+  --font-body: 'Outfit', -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  /* Radius */
+  --r-sm: 8px;
+  --r-md: 14px;
+  --r-lg: 22px;
+  --r-xl: 30px;
+  --r-full: 999px;
+  /* Shadows */
+  --sh-sm: 0 2px 8px rgba(0,0,0,0.3);
+  --sh-md: 0 8px 30px rgba(0,0,0,0.4);
+  --sh-lg: 0 20px 60px rgba(0,0,0,0.5);
+  --sh-glow: 0 0 50px var(--crimson-glow);
+  /* Motion */
+  --ease: cubic-bezier(0.4,0,0.2,1);
+  --ease-out: cubic-bezier(0,0,0.2,1);
+  --dur: 0.3s;
+  --dur-slow: 0.6s;
+}
+
+/* ============================================================
+   RESET & BASE
+   ============================================================ */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+body{
+  font-family:var(--font-body);
+  background:var(--noir);
+  color:var(--text-1);
+  line-height:1.6;
+  overflow-x:hidden;
+  min-height:100vh;
+}
+a{color:inherit;text-decoration:none}
+button{font-family:var(--font-body);cursor:pointer;border:none;background:none}
+img{max-width:100%;display:block}
+input,select{font-family:var(--font-body)}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--noir)}
+::-webkit-scrollbar-thumb{background:var(--noir-5);border-radius:10px}
+::-webkit-scrollbar-thumb:hover{background:var(--crimson)}
+
+/* ============================================================
+   GRAIN OVERLAY
+   ============================================================ */
+body::after{
+  content:'';position:fixed;inset:0;z-index:9999;pointer-events:none;
+  opacity:0.025;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ============================================================
+   UTILITIES
+   ============================================================ */
+.container{max-width:1240px;margin:0 auto;padding:0 24px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+
+/* ============================================================
+   NAVBAR
+   ============================================================ */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  height:70px;display:flex;align-items:center;
+  padding:0 32px;
+  background:rgba(7,6,11,0.6);
+  backdrop-filter:blur(40px) saturate(1.5);
+  -webkit-backdrop-filter:blur(40px) saturate(1.5);
+  border-bottom:1px solid var(--glass-border);
+  transition:background var(--dur) var(--ease);
+}
+.nav.scrolled{background:rgba(7,6,11,0.92)}
+.nav-inner{
+  width:100%;max-width:1240px;margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.nav-brand{display:flex;align-items:center;gap:11px;cursor:pointer}
+.nav-logo{
+  width:36px;height:36px;border-radius:10px;
+  background:var(--crimson);
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;color:#fff;
+  box-shadow:0 0 20px var(--crimson-glow);
+  transition:transform var(--dur) var(--ease);
+}
+.nav-brand:hover .nav-logo{transform:rotate(-8deg) scale(1.08)}
+.nav-wordmark{
+  font-family:var(--font-display);font-size:1.55rem;font-weight:700;
+  letter-spacing:-0.02em;
+}
+.nav-wordmark em{font-style:normal;color:var(--crimson)}
+.nav-links{display:flex;gap:4px;list-style:none}
+.nav-links a{
+  padding:8px 18px;border-radius:var(--r-full);
+  font-size:0.85rem;font-weight:500;color:var(--text-2);
+  transition:all var(--dur) var(--ease);
+}
+.nav-links a:hover,.nav-links a.active{color:var(--text-1);background:rgba(255,255,255,0.06)}
+.nav-links a.active{color:var(--crimson)}
+.nav-right{display:flex;align-items:center;gap:10px}
+.nav-user{
+  display:flex;align-items:center;gap:9px;
+  padding:5px 14px 5px 6px;
+  border-radius:var(--r-full);
+  background:rgba(255,255,255,0.05);
+  border:1px solid var(--glass-border);
+  font-size:0.82rem;font-weight:500;
+}
+.nav-avatar{
+  width:28px;height:28px;border-radius:50%;
+  background:linear-gradient(135deg,var(--crimson),#ff6b6b);
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:0.7rem;color:#fff;
+}
+
+/* Buttons */
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:10px 22px;border-radius:var(--r-sm);
+  font-weight:600;font-size:0.85rem;
+  transition:all var(--dur) var(--ease);
+  letter-spacing:0.01em;
+}
+.btn-primary{
+  background:var(--crimson);color:#fff;
+  box-shadow:0 4px 18px var(--crimson-glow);
+}
+.btn-primary:hover{background:#f0193f;transform:translateY(-1px);box-shadow:0 8px 28px var(--crimson-glow)}
+.btn-outline{
+  background:transparent;color:var(--text-1);
+  border:1px solid var(--glass-border-hover);
+}
+.btn-outline:hover{background:rgba(255,255,255,0.05);border-color:var(--text-3)}
+.btn-ghost{background:rgba(255,255,255,0.06);color:var(--text-1)}
+.btn-ghost:hover{background:rgba(255,255,255,0.1)}
+.btn-gold{
+  background:linear-gradient(135deg,var(--amber),#cc8820);
+  color:var(--noir);font-weight:700;
+}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(232,168,56,0.3)}
+.btn-lg{padding:14px 30px;font-size:0.95rem;border-radius:var(--r-md)}
+.btn-block{width:100%;justify-content:center}
+
+/* Tags */
+.tag{
+  display:inline-block;padding:4px 12px;border-radius:var(--r-full);
+  font-size:0.68rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;
+}
+.tag-red{background:rgba(226,22,59,0.12);color:var(--crimson);border:1px solid rgba(226,22,59,0.18)}
+.tag-gold{background:var(--amber-soft);color:var(--amber);border:1px solid rgba(232,168,56,0.18)}
+.tag-green{background:var(--emerald-soft);color:var(--emerald);border:1px solid rgba(52,211,153,0.18)}
+
+/* ============================================================
+   PAGE SECTIONS — hidden by default
+   ============================================================ */
+.page{display:none;padding-top:70px;min-height:100vh;animation:pageIn 0.5s var(--ease-out)}
+.page.active{display:block}
+@keyframes pageIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+
+/* ============================================================
+   HOME PAGE
+   ============================================================ */
+.hero{
+  position:relative;min-height:92vh;
+  display:flex;align-items:center;overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:linear-gradient(135deg,#1a0510 0%,#0a0515 40%,#07060b 100%);
+}
+.hero-bg .orb{
+  position:absolute;border-radius:50%;filter:blur(100px);opacity:0.15;
+  animation:orbFloat 12s ease-in-out infinite alternate;
+}
+.hero-bg .orb-1{width:600px;height:600px;background:var(--crimson);top:-20%;right:-10%}
+.hero-bg .orb-2{width:400px;height:400px;background:#6b21a8;bottom:-10%;left:10%;animation-delay:-4s}
+.hero-bg .orb-3{width:300px;height:300px;background:var(--amber);top:40%;left:-5%;animation-delay:-8s;opacity:0.08}
+@keyframes orbFloat{to{transform:translate(40px,-30px) scale(1.1)}}
+.hero-content{
+  position:relative;z-index:2;
+  display:grid;grid-template-columns:1fr 1fr;gap:60px;
+  align-items:center;
+  max-width:1240px;margin:0 auto;padding:0 24px;
+}
+.hero-text{animation:fadeUp 0.8s var(--ease) 0.2s both}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:6px 16px 6px 8px;margin-bottom:24px;
+  background:var(--amber-soft);border:1px solid rgba(232,168,56,0.18);
+  border-radius:var(--r-full);
+  font-size:0.72rem;font-weight:600;color:var(--amber);
+  text-transform:uppercase;letter-spacing:0.08em;
+}
+.hero-eyebrow i{
+  width:22px;height:22px;background:var(--amber);color:var(--noir);
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:0.55rem;
+}
+.hero h1{
+  font-family:var(--font-display);
+  font-size:clamp(2.8rem,5.5vw,4.4rem);
+  font-weight:700;line-height:1.08;
+  letter-spacing:-0.03em;margin-bottom:22px;
+}
+.hero h1 .accent{color:var(--crimson)}
+.hero-desc{
+  color:var(--text-2);font-size:1.05rem;line-height:1.75;
+  margin-bottom:36px;max-width:460px;
+}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap}
+.hero-stats{
+  display:flex;gap:44px;margin-top:52px;
+  padding-top:32px;border-top:1px solid var(--glass-border);
+}
+.hero-stat-val{
+  font-family:var(--font-display);font-size:2.2rem;font-weight:700;
+}
+.hero-stat-label{
+  font-size:0.75rem;color:var(--text-3);text-transform:uppercase;
+  letter-spacing:0.07em;margin-top:4px;
+}
+.hero-visual{
+  display:flex;justify-content:center;
+  animation:fadeUp 0.8s var(--ease) 0.5s both;
+}
+.poster-fan{position:relative;width:340px;height:460px}
+.poster-fan .card{
+  position:absolute;width:240px;height:360px;
+  border-radius:var(--r-lg);overflow:hidden;
+  box-shadow:var(--sh-lg);border:1px solid var(--glass-border);
+  transition:all 0.6s var(--ease);
+  background:var(--noir-3);
+}
+.poster-fan .card img{width:100%;height:100%;object-fit:cover}
+.poster-fan .card:nth-child(1){z-index:3;top:50px;left:0;transform:rotate(-5deg)}
+.poster-fan .card:nth-child(2){z-index:2;top:25px;left:40px;transform:rotate(2deg);opacity:0.7}
+.poster-fan .card:nth-child(3){z-index:1;top:0;left:80px;transform:rotate(9deg);opacity:0.4}
+.poster-fan:hover .card:nth-child(1){transform:rotate(-8deg) translateX(-25px)}
+.poster-fan:hover .card:nth-child(2){transform:rotate(0deg);opacity:0.85}
+.poster-fan:hover .card:nth-child(3){transform:rotate(6deg) translateX(25px);opacity:0.55}
+
+/* Features */
+.features{padding:90px 0}
+.section-header{text-align:center;margin-bottom:52px}
+.section-header h2{
+  font-family:var(--font-display);font-size:2.4rem;font-weight:700;
+  margin-top:14px;
+}
+.section-header p{color:var(--text-2);font-size:0.95rem;margin-top:8px;max-width:460px;margin-left:auto;margin-right:auto}
+.features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.feature-card{
+  background:var(--noir-3);border:1px solid var(--glass-border);
+  border-radius:var(--r-lg);padding:34px;
+  transition:all var(--dur) var(--ease);
+  position:relative;overflow:hidden;
+}
+.feature-card::after{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--crimson),var(--amber));
+  opacity:0;transition:opacity var(--dur) var(--ease);
+}
+.feature-card:hover{transform:translateY(-4px);border-color:var(--glass-border-hover);box-shadow:var(--sh-md)}
+.feature-card:hover::after{opacity:1}
+.feature-icon{
+  width:52px;height:52px;border-radius:var(--r-md);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.2rem;margin-bottom:18px;
+}
+.fi-red{background:rgba(226,22,59,0.1);color:var(--crimson)}
+.fi-gold{background:var(--amber-soft);color:var(--amber)}
+.fi-blue{background:rgba(96,165,250,0.1);color:#60a5fa}
+.feature-card h3{font-family:var(--font-display);font-size:1.2rem;font-weight:600;margin-bottom:8px}
+.feature-card p{color:var(--text-2);font-size:0.88rem;line-height:1.65}
+
+/* CTA */
+.cta{padding:0 0 90px}
+.cta-box{
+  background:linear-gradient(135deg,var(--noir-3),var(--noir-4));
+  border:1px solid var(--glass-border);border-radius:var(--r-xl);
+  padding:64px;text-align:center;position:relative;overflow:hidden;
+}
+.cta-box::before{
+  content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;
+  background:radial-gradient(ellipse at center,var(--crimson-glow),transparent 70%);
+  opacity:0.12;
+}
+.cta-box h2{font-family:var(--font-display);font-size:2.6rem;font-weight:700;position:relative;margin-bottom:12px}
+.cta-box p{color:var(--text-2);font-size:1.02rem;margin-bottom:32px;position:relative}
+
+/* ============================================================
+   MOVIES PAGE
+   ============================================================ */
+.movies-header{padding:44px 0 10px;text-align:center}
+.movies-header h1{font-family:var(--font-display);font-size:2.6rem;font-weight:700;margin-bottom:8px}
+.movies-header p{color:var(--text-2);font-size:0.95rem}
+.movies-toolbar{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:20px 0 32px;flex-wrap:wrap;gap:14px;
+}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{
+  padding:8px 18px;border-radius:var(--r-full);
+  font-size:0.78rem;font-weight:500;
+  border:1px solid var(--glass-border);
+  color:var(--text-2);background:transparent;
+  transition:all var(--dur) var(--ease);
+}
+.chip:hover,.chip.active{background:var(--crimson);color:#fff;border-color:var(--crimson)}
+.movies-count{font-size:0.82rem;color:var(--text-3)}
+.movies-count b{color:var(--text-1)}
+.movies-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(215px,1fr));
+  gap:26px;padding-bottom:60px;
+}
+.movie-card{
+  border-radius:var(--r-lg);overflow:hidden;
+  background:var(--noir-3);border:1px solid var(--glass-border);
+  cursor:pointer;transition:all var(--dur) var(--ease);
+}
+.movie-card:hover{transform:translateY(-8px);box-shadow:var(--sh-lg);border-color:var(--glass-border-hover)}
+.movie-card-img{position:relative;aspect-ratio:2/3;overflow:hidden}
+.movie-card-img img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s var(--ease)}
+.movie-card:hover .movie-card-img img{transform:scale(1.06)}
+.movie-card-img::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:50%;
+  background:linear-gradient(to top,rgba(0,0,0,0.85),transparent);
+}
+.movie-card-badge{position:absolute;top:10px;left:10px;z-index:2}
+.movie-card-rating{
+  position:absolute;top:10px;right:10px;z-index:2;
+  background:rgba(0,0,0,0.55);backdrop-filter:blur(8px);
+  padding:4px 10px;border-radius:var(--r-sm);
+  font-size:0.72rem;font-weight:600;
+  display:flex;align-items:center;gap:4px;
+}
+.movie-card-rating i{color:var(--amber);font-size:0.6rem}
+.movie-card-play{
+  position:absolute;top:50%;left:50%;z-index:2;
+  transform:translate(-50%,-50%) scale(0.8);
+  width:54px;height:54px;
+  background:rgba(255,255,255,0.12);backdrop-filter:blur(10px);
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  opacity:0;transition:all var(--dur) var(--ease);
+  border:2px solid rgba(255,255,255,0.25);
+}
+.movie-card-play i{font-size:1.1rem;margin-left:3px}
+.movie-card:hover .movie-card-play{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.movie-card-info{padding:16px 18px}
+.movie-card-title{font-weight:600;font-size:0.95rem;margin-bottom:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.movie-card-meta{display:flex;align-items:center;gap:6px;font-size:0.72rem;color:var(--text-3)}
+.movie-card-meta .sep{width:3px;height:3px;border-radius:50%;background:var(--text-4)}
+
+/* ============================================================
+   DETAIL PAGE
+   ============================================================ */
+.detail-hero{position:relative;min-height:480px;display:flex;align-items:flex-end;overflow:hidden}
+.detail-bg{position:absolute;inset:0}
+.detail-bg img{width:100%;height:100%;object-fit:cover;opacity:0.3;filter:blur(2px)}
+.detail-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,var(--noir) 0%,rgba(7,6,11,0.6) 50%,rgba(7,6,11,0.35) 100%)}
+.detail-content{
+  position:relative;z-index:2;width:100%;max-width:1240px;
+  margin:0 auto;padding:0 24px 48px;
+  display:grid;grid-template-columns:200px 1fr auto;gap:32px;
+  align-items:flex-end;
+}
+.detail-poster{border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--sh-lg);border:2px solid var(--glass-border);aspect-ratio:2/3}
+.detail-poster img{width:100%;height:100%;object-fit:cover}
+.detail-info h1{font-family:var(--font-display);font-size:2.4rem;font-weight:700;margin-bottom:10px;letter-spacing:-0.02em}
+.detail-meta{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:12px}
+.detail-meta-item{display:flex;align-items:center;gap:5px;font-size:0.82rem;color:var(--text-2)}
+.detail-meta-item i{color:var(--text-3);font-size:0.75rem}
+.detail-genres{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}
+.genre-pill{
+  padding:4px 13px;border-radius:var(--r-full);
+  font-size:0.7rem;font-weight:500;
+  background:rgba(255,255,255,0.06);border:1px solid var(--glass-border);
+  color:var(--text-2);
+}
+.detail-rating-row{display:flex;align-items:center;gap:12px}
+.rating-ring{
+  width:56px;height:56px;border-radius:50%;
+  background:conic-gradient(var(--crimson) calc(var(--pct)*1%),var(--noir-4) 0);
+  display:flex;align-items:center;justify-content:center;
+}
+.rating-ring-inner{
+  width:44px;height:44px;border-radius:50%;background:var(--noir);
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:0.85rem;
+}
+.rating-text{font-size:0.78rem;color:var(--text-3)}
+.detail-actions{display:flex;flex-direction:column;gap:12px;align-items:flex-end}
+
+.detail-body{
+  max-width:1240px;margin:0 auto;padding:44px 24px 60px;
+  display:grid;grid-template-columns:1fr 320px;gap:48px;
+}
+.detail-section{margin-bottom:36px}
+.detail-section-title{
+  font-family:var(--font-display);font-size:1.25rem;font-weight:600;
+  margin-bottom:14px;display:flex;align-items:center;gap:10px;
+}
+.detail-section-title::before{content:'';width:4px;height:18px;background:var(--crimson);border-radius:2px}
+.synopsis{color:var(--text-2);font-size:0.92rem;line-height:1.85}
+.cast-scroll{display:flex;gap:18px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}
+.cast-scroll::-webkit-scrollbar{display:none}
+.cast-item{flex-shrink:0;text-align:center;width:90px}
+.cast-img{
+  width:72px;height:72px;border-radius:50%;overflow:hidden;
+  margin:0 auto 8px;border:2px solid var(--glass-border);
+  transition:all var(--dur) var(--ease);
+}
+.cast-item:hover .cast-img{border-color:var(--crimson);transform:scale(1.06)}
+.cast-img img{width:100%;height:100%;object-fit:cover}
+.cast-name{font-size:0.72rem;color:var(--text-2);font-weight:500}
+.also-scroll{display:flex;gap:18px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}
+.also-scroll::-webkit-scrollbar{display:none}
+.also-item{
+  flex-shrink:0;width:150px;cursor:pointer;
+  transition:transform var(--dur) var(--ease);
+}
+.also-item:hover{transform:translateY(-6px)}
+.also-item-img{width:150px;height:220px;border-radius:var(--r-md);overflow:hidden;margin-bottom:8px;border:1px solid var(--glass-border)}
+.also-item-img img{width:100%;height:100%;object-fit:cover}
+.also-item-title{font-size:0.78rem;font-weight:600;margin-bottom:2px}
+.also-item-meta{font-size:0.68rem;color:var(--text-3)}
+
+/* Sidebar booking card */
+.book-card{
+  background:var(--noir-3);border:1px solid var(--glass-border);
+  border-radius:var(--r-lg);padding:26px;position:sticky;top:90px;
+}
+.book-card h3{font-family:var(--font-display);font-size:1.15rem;font-weight:600;margin-bottom:4px}
+.book-card-sub{color:var(--text-3);font-size:0.78rem;margin-bottom:18px}
+.book-card-row{display:flex;justify-content:space-between;padding:11px 0;border-top:1px solid var(--glass-border);font-size:0.85rem}
+.book-card-row .lbl{color:var(--text-3)}
+.book-card-row .val{font-weight:600}
+.book-card-price{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:14px 0 0;margin-top:4px;
+}
+.book-card-price .lbl{font-size:0.82rem;color:var(--text-3)}
+.book-card-price .val{font-family:var(--font-mono);font-size:1.2rem;font-weight:700;color:var(--amber)}
+
+/* ============================================================
+   BOOKING PAGE
+   ============================================================ */
+.booking-header{text-align:center;padding:36px 0 0}
+.booking-header h1{font-family:var(--font-display);font-size:1.8rem;font-weight:700;margin-bottom:6px}
+.booking-header p{color:var(--text-3);font-size:0.88rem}
+
+.steps{display:flex;align-items:center;justify-content:center;margin:28px 0 32px}
+.stp{display:flex;align-items:center;gap:8px}
+.stp-n{
+  width:30px;height:30px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.75rem;font-weight:700;
+}
+.stp.done .stp-n{background:#22c55e;color:#fff}
+.stp.now .stp-n{background:var(--crimson);color:#fff;box-shadow:0 0 12px var(--crimson-glow)}
+.stp.later .stp-n{background:var(--noir-5);color:var(--text-3)}
+.stp-t{font-size:0.78rem;font-weight:500}
+.stp.done .stp-t{color:#22c55e}
+.stp.now .stp-t{color:var(--text-1)}
+.stp.later .stp-t{color:var(--text-3)}
+.stp-line{width:50px;height:2px;margin:0 10px}
+.stp-line.g{background:#22c55e}
+.stp-line.d{background:var(--noir-5)}
+
+/* Booking select form */
+.book-form-card{
+  max-width:520px;margin:0 auto;
+  background:var(--noir-3);border:1px solid var(--glass-border);
+  border-radius:var(--r-xl);padding:44px 40px;
+  position:relative;overflow:hidden;
+}
+.book-form-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--crimson),var(--amber))}
+.book-form-icon{
+  width:60px;height:60px;border-radius:16px;
+  background:rgba(226,22,59,0.08);
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 20px;font-size:1.5rem;color:var(--crimson);
+}
+.book-form-card h2{font-family:var(--font-display);font-size:1.6rem;font-weight:700;text-align:center;margin-bottom:4px}
+.book-form-card .sub{text-align:center;color:var(--text-3);font-size:0.85rem;margin-bottom:32px}
+.fg{margin-bottom:22px}
+.fg label{
+  display:block;font-size:0.78rem;font-weight:600;
+  color:var(--text-2);margin-bottom:8px;
+  text-transform:uppercase;letter-spacing:0.05em;
+}
+.fg select,.fg input[type="date"]{
+  width:100%;padding:13px 16px;
+  background:var(--noir-2);border:1px solid var(--glass-border);
+  border-radius:var(--r-md);color:var(--text-1);
+  font-size:0.88rem;outline:none;
+  transition:border-color var(--dur) var(--ease);
+  -webkit-appearance:none;
+}
+.fg select:focus,.fg input[type="date"]:focus{border-color:var(--crimson)}
+.fg input[type="date"]::-webkit-calendar-picker-indicator{filter:invert(0.7);cursor:pointer}
+.sel-wrap{position:relative}
+.sel-wrap::after{
+  content:'\f107';font-family:'Font Awesome 6 Free';font-weight:900;
+  position:absolute;right:16px;top:50%;transform:translateY(-50%);
+  color:var(--text-3);pointer-events:none;
+}
+
+/* Seat map */
+.seat-layout{
+  max-width:1100px;margin:0 auto;padding:0 24px 60px;
+  display:flex;gap:32px;
+}
+.seat-area{
+  flex:1;background:var(--noir-3);border:1px solid var(--glass-border);
+  border-radius:var(--r-xl);padding:32px;text-align:center;
+}
+.screen-glow{
+  width:60%;height:5px;margin:0 auto 8px;
+  background:linear-gradient(90deg,transparent,var(--crimson),transparent);
+  border-radius:10px;
+}
+.screen-lbl{font-size:0.62rem;font-weight:600;color:var(--text-3);letter-spacing:0.2em;text-transform:uppercase;margin-bottom:24px}
+.seat-grid{display:inline-grid;gap:6px;margin-bottom:24px}
+.seat-row{display:flex;gap:6px;align-items:center}
+.seat-row-label{width:22px;font-size:0.65rem;color:var(--text-3);text-align:right;font-family:var(--font-mono)}
+.seat{
+  width:34px;height:34px;border-radius:7px 7px 3px 3px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.6rem;font-family:var(--font-mono);font-weight:500;
+  cursor:pointer;transition:all 0.15s ease;
+  border:1px solid transparent;
+}
+.seat.avail{background:var(--noir-5);border-color:var(--glass-border-hover);color:var(--text-2)}
+.seat.avail:hover{background:rgba(226,22,59,0.2);border-color:var(--crimson);transform:scale(1.08)}
+.seat.sel{background:var(--crimson);color:#fff;border-color:var(--crimson);box-shadow:0 0 12px var(--crimson-glow)}
+.seat.taken{background:rgba(255,255,255,0.03);border-color:rgba(255,255,255,0.02);color:var(--text-4);cursor:not-allowed}
+.seat.gap{visibility:hidden}
+.seat-legend{
+  display:flex;justify-content:center;gap:24px;
+  padding-top:18px;border-top:1px solid var(--glass-border);
+}
+.seat-legend-item{display:flex;align-items:center;gap:7px;font-size:0.75rem;color:var(--text-2)}
+.seat-legend-dot{width:16px;height:16px;border-radius:4px 4px 2px 2px}
+.sld-avail{background:var(--noir-5);border:1px solid var(--glass-border-hover)}
+.sld-sel{background:var(--crimson);box-shadow:0 0 6px var(--crimson-glow)}
+.sld-taken{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.02)}
+
+/* Booking summary sidebar */
+.book-summary{
+  width:310px;flex-shrink:0;
+  background:var(--noir-3);border:1px solid var(--glass-border);
+  border-radius:var(--r-xl);padding:26px;
+  position:sticky;top:90px;align-self:flex-start;
+}
+.book-summary h3{font-family:var(--font-display);font-size:1.15rem;font-weight:600;margin-bottom:18px}
+.book-summary h3 i{color:var(--crimson)}
+.bs-row{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--glass-border);font-size:0.85rem}
+.bs-row .l{color:var(--text-3)}
+.bs-row .v{font-weight:600}
+.bs-total{display:flex;justify-content:space-between;padding:16px 0 0;font-weight:700;font-size:1.05rem}
+.bs-total .amt{color:var(--amber);font-family:var(--font-mono)}
+.bs-seats{
+  margin-top:14px;padding:12px;
+  background:rgba(226,22,59,0.05);border:1px solid rgba(226,22,59,0.1);
+  border-radius:var(--r-md);
+}
+.bs-seats-title{font-size:0.68rem;font-weight:600;color:var(--text-3);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:8px}
+.bs-seat-chips{display:flex;flex-wrap:wrap;gap:5px}
+.bs-chip{
+  padding:4px 10px;border-radius:5px;background:var(--crimson);
+  color:#fff;font-size:0.7rem;font-weight:600;font-family:var(--font-mono);
+}
+
+/* ============================================================
+   AUTH PAGES
+   ============================================================ */
+.auth-page{
+  min-height:calc(100vh - 70px);display:flex;align-items:center;justify-content:center;
+  padding:40px 20px;position:relative;
+}
+.auth-card{
+  width:100%;max-width:420px;background:var(--noir-3);
+  border:1px solid var(--glass-border);border-radius:var(--r-xl);
+  padding:44px 38px;position:relative;overflow:hidden;
+}
+.auth-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--crimson),var(--amber),var(--crimson))}
+.auth-icon{
+  width:56px;height:56px;border-radius:14px;
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 18px;font-size:1.4rem;
+}
+.auth-icon-red{background:rgba(226,22,59,0.08);color:var(--crimson)}
+.auth-icon-gold{background:var(--amber-soft);color:var(--amber)}
+.auth-card h2{font-family:var(--font-display);font-size:1.7rem;font-weight:700;text-align:center;margin-bottom:4px}
+.auth-card .sub{text-align:center;color:var(--text-3);font-size:0.85rem;margin-bottom:28px}
+.auth-fg{margin-bottom:20px}
+.auth-fg label{display:block;font-size:0.78rem;font-weight:500;color:var(--text-2);margin-bottom:7px}
+.auth-input-wrap{position:relative}
+.auth-input-wrap i{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--text-3);font-size:0.82rem}
+.auth-input{
+  width:100%;padding:12px 14px 12px 42px;
+  background:var(--noir-2);border:1px solid var(--glass-border);
+  border-radius:var(--r-md);color:var(--text-1);font-size:0.88rem;
+  outline:none;transition:border-color var(--dur) var(--ease);
+}
+.auth-input::placeholder{color:var(--text-4)}
+.auth-input:focus{border-color:var(--crimson)}
+.auth-submit{
+  width:100%;padding:13px;margin-top:8px;
+  background:var(--crimson);color:#fff;border:none;
+  border-radius:var(--r-md);font-weight:700;font-size:0.92rem;
+  cursor:pointer;transition:all var(--dur) var(--ease);
+  box-shadow:0 4px 18px var(--crimson-glow);
+}
+.auth-submit:hover{background:#f0193f;transform:translateY(-1px)}
+.auth-footer{text-align:center;margin-top:24px;font-size:0.82rem;color:var(--text-3)}
+.auth-footer a{color:var(--crimson);font-weight:600}
+.auth-footer a:hover{text-decoration:underline}
+.pw-bar{height:3px;border-radius:2px;background:var(--noir-5);margin-top:8px;overflow:hidden}
+.pw-bar-fill{height:100%;width:0;border-radius:2px;transition:0.3s}
+
+/* ============================================================
+   SUCCESS PAGE
+   ============================================================ */
+.success-page{
+  min-height:calc(100vh - 70px);display:flex;align-items:center;justify-content:center;
+  padding:40px 20px;
+}
+.success-wrap{width:100%;max-width:480px}
+.success-icon{
+  width:76px;height:76px;border-radius:50%;
+  background:linear-gradient(135deg,rgba(34,197,94,0.12),rgba(34,197,94,0.04));
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 22px;font-size:1.8rem;color:var(--emerald);
+  border:2px solid rgba(34,197,94,0.18);
+  animation:popIn 0.4s var(--ease) 0.3s both;
+}
+@keyframes popIn{from{opacity:0;transform:scale(0.5)}to{opacity:1;transform:scale(1)}}
+.success-wrap h1{font-family:var(--font-display);font-size:2rem;font-weight:700;color:var(--emerald);text-align:center;margin-bottom:6px}
+.success-wrap>p{text-align:center;color:var(--text-2);font-size:0.92rem;margin-bottom:28px}
+
+/* Ticket card */
+.ticket{
+  background:var(--noir-3);border:1px solid var(--glass-border);
+  border-radius:22px;overflow:hidden;
+}
+.ticket-top{
+  padding:26px 30px 22px;
+  background:linear-gradient(135deg,var(--noir-3),var(--noir-4));
+  border-bottom:2px dashed var(--glass-border);
+  position:relative;
+}
+.ticket-top::before,.ticket-top::after{
+  content:'';position:absolute;bottom:-13px;width:26px;height:26px;
+  border-radius:50%;background:var(--noir);
+}
+.ticket-top::before{left:-13px}
+.ticket-top::after{right:-13px}
+.ticket-movie{font-family:var(--font-display);font-size:1.45rem;font-weight:700;margin-top:10px}
+.ticket-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+.ticket-field-lbl{font-size:0.65rem;font-weight:600;color:var(--text-3);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:3px}
+.ticket-field-val{font-size:0.9rem;font-weight:600}
+.ticket-bottom{padding:22px 30px 26px}
+.ticket-seats-lbl{font-size:0.65rem;font-weight:600;color:var(--text-3);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px}
+.ticket-seat-tags{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:18px}
+.ticket-seat-tag{
+  padding:5px 13px;border-radius:7px;background:var(--crimson);
+  color:#fff;font-size:0.78rem;font-weight:700;font-family:var(--font-mono);
+  box-shadow:0 2px 8px var(--crimson-glow);
+}
+.ticket-total-row{display:flex;justify-content:space-between;align-items:center;padding-top:14px;border-top:1px solid var(--glass-border)}
+.ticket-total-lbl{font-weight:600}
+.ticket-total-val{font-family:var(--font-mono);font-size:1.35rem;font-weight:700;color:var(--amber)}
+.email-notice{
+  display:flex;align-items:center;gap:9px;margin-top:18px;
+  padding:13px 16px;background:var(--emerald-soft);
+  border:1px solid rgba(34,197,94,0.15);border-radius:var(--r-md);
+  font-size:0.8rem;color:var(--text-2);
+}
+.email-notice i{color:var(--emerald);font-size:0.95rem}
+.success-btns{display:flex;gap:12px;margin-top:26px}
+.success-btns .btn{flex:1;justify-content:center}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.site-footer{
+  background:var(--noir-2);border-top:1px solid var(--glass-border);
+  padding:56px 0 28px;margin-top:80px;
+}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:36px;margin-bottom:36px}
+.footer-about p{color:var(--text-2);font-size:0.85rem;line-height:1.7;margin-top:14px;max-width:280px}
+.footer-col h4{font-family:var(--font-display);font-size:0.95rem;font-weight:600;margin-bottom:16px}
+.footer-col ul{list-style:none}
+.footer-col li{margin-bottom:8px}
+.footer-col a{color:var(--text-2);font-size:0.82rem;transition:color var(--dur) var(--ease)}
+.footer-col a:hover{color:var(--crimson)}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:24px;border-top:1px solid var(--glass-border)}
+.footer-bottom p{color:var(--text-4);font-size:0.75rem}
+.footer-socials{display:flex;gap:10px}
+.footer-socials a{
+  width:34px;height:34px;border-radius:50%;
+  background:rgba(255,255,255,0.04);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--text-3);transition:all var(--dur) var(--ease);font-size:0.85rem;
+}
+.footer-socials a:hover{background:var(--crimson);color:#fff;transform:translateY(-2px)}
+
+/* ============================================================
+   ANIMATIONS
+   ============================================================ */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media(max-width:900px){
+  .hero-content{grid-template-columns:1fr;text-align:center}
+  .hero-desc{margin-left:auto;margin-right:auto}
+  .hero-btns{justify-content:center}
+  .hero-stats{justify-content:center}
+  .hero-visual{display:none}
+  .features-grid{grid-template-columns:1fr}
+  .detail-content{grid-template-columns:140px 1fr;gap:20px}
+  .detail-actions{display:none}
+  .detail-body{grid-template-columns:1fr}
+  .seat-layout{flex-direction:column}
+  .book-summary{width:100%}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:24px}
+}
+@media(max-width:600px){
+  .nav{padding:0 16px}
+  .nav-links{display:none}
+  .movies-grid{grid-template-columns:repeat(2,1fr);gap:14px}
+  .cta-box{padding:40px 24px}
+  .detail-content{grid-template-columns:1fr}
+  .detail-poster{max-width:160px}
+}
+</style>
+</head>
+<body>
+
+<!-- ==================== NAVBAR ==================== -->
+<nav class="nav" id="mainNav">
+  <div class="nav-inner">
+    <div class="nav-brand" onclick="navigate('home')">
+      <div class="nav-logo"><i class="fas fa-film"></i></div>
+      <div class="nav-wordmark">Cine<em>Verse</em></div>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#" data-page="home" class="active" onclick="navigate('home');return false">Home</a></li>
+      <li><a href="#" data-page="movies" onclick="navigate('movies');return false">Movies</a></li>
+      <li><a href="#" data-page="booking" onclick="navigate('booking');return false">Book Tickets</a></li>
+    </ul>
+    <div class="nav-right" id="navRight"></div>
+  </div>
+</nav>
+
+<!-- ==================== HOME ==================== -->
+<section class="page active" id="page-home">
+  <div class="hero">
+    <div class="hero-bg">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-text">
+        <div class="hero-eyebrow"><i class="fas fa-star"></i> Premium Cinema Experience</div>
+        <h1>Your Seat to<br>Every <span class="accent">Story</span><br>Starts Here</h1>
+        <p class="hero-desc">Discover the latest blockbusters, book premium seats, and immerse yourself in unforgettable cinematic moments — all in one place.</p>
+        <div class="hero-btns">
+          <button class="btn btn-primary btn-lg" onclick="navigate('movies')"><i class="fas fa-ticket-alt"></i> Browse Movies</button>
+          <button class="btn btn-outline btn-lg" onclick="navigate('booking')"><i class="fas fa-calendar"></i> Book Now</button>
+        </div>
+        <div class="hero-stats">
+          <div><div class="hero-stat-val">50+</div><div class="hero-stat-label">Movies</div></div>
+          <div><div class="hero-stat-val">10K+</div><div class="hero-stat-label">Happy Viewers</div></div>
+          <div><div class="hero-stat-val">4.9</div><div class="hero-stat-label">User Rating</div></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="poster-fan" id="posterFan"></div>
+      </div>
+    </div>
+  </div>
+  <div class="features container">
+    <div class="section-header">
+      <span class="tag tag-red">Why CineVerse</span>
+      <h2>The Ultimate Movie Experience</h2>
+      <p>Everything you need for the perfect movie night, from discovery to your seat.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card"><div class="feature-icon fi-red"><i class="fas fa-bolt"></i></div><h3>Instant Booking</h3><p>Select your movie, pick your seats, and confirm in seconds. No queues, no hassle — just cinema magic.</p></div>
+      <div class="feature-card"><div class="feature-icon fi-gold"><i class="fas fa-couch"></i></div><h3>Premium Seats</h3><p>Choose your perfect spot with our interactive seat map. From front row thrill to back row chill.</p></div>
+      <div class="feature-card"><div class="feature-icon fi-blue"><i class="fas fa-wand-magic-sparkles"></i></div><h3>Curated Collection</h3><p>From Hollywood blockbusters to indie gems, discover films handpicked for every taste and mood.</p></div>
+    </div>
+  </div>
+  <div class="cta container">
+    <div class="cta-box">
+      <span class="tag tag-gold" style="margin-bottom:18px;display:inline-block">Limited Time</span>
+      <h2>Ready for Movie Night?</h2>
+      <p>Book your tickets now and enjoy the magic of the big screen.</p>
+      <button class="btn btn-gold btn-lg" onclick="navigate('booking')" style="position:relative"><i class="fas fa-ticket-alt"></i> Book Tickets Now</button>
+    </div>
+  </div>
+  <div id="homeFooter"></div>
+</section>
+
+<!-- ==================== MOVIES ==================== -->
+<section class="page" id="page-movies">
+  <div class="container">
+    <div class="movies-header">
+      <span class="tag tag-red" style="margin-bottom:14px;display:inline-block">Now Showing</span>
+      <h1>Explore Movies</h1>
+      <p>Discover what's playing now and find your next favorite film.</p>
+    </div>
+    <div class="movies-toolbar">
+      <div class="chips" id="filterChips"></div>
+      <div class="movies-count">Showing <b id="moviesCountNum">0</b> movies</div>
+    </div>
+    <div class="movies-grid" id="moviesGrid"></div>
+  </div>
+  <div id="moviesFooter"></div>
+</section>
+
+<!-- ==================== DETAIL ==================== -->
+<section class="page" id="page-detail"></section>
+
+<!-- ==================== BOOKING SELECT ==================== -->
+<section class="page" id="page-booking">
+  <div class="booking-header">
+    <h1>Book Your Tickets</h1>
+    <p>Select a movie and date to continue</p>
+  </div>
+  <div class="steps">
+    <div class="stp now"><div class="stp-n">1</div><span class="stp-t">Select</span></div>
+    <div class="stp-line d"></div>
+    <div class="stp later"><div class="stp-n">2</div><span class="stp-t">Seats</span></div>
+    <div class="stp-line d"></div>
+    <div class="stp later"><div class="stp-n">3</div><span class="stp-t">Confirm</span></div>
+  </div>
+  <div class="book-form-card">
+    <div class="book-form-icon"><i class="fas fa-ticket-alt"></i></div>
+    <h2>Book Your Tickets</h2>
+    <p class="sub">Select a movie and date to continue</p>
+    <div class="fg">
+      <label><i class="fas fa-film" style="margin-right:5px"></i> Choose Movie</label>
+      <div class="sel-wrap"><select id="bookMovieSelect"></select></div>
+    </div>
+    <div class="fg">
+      <label><i class="far fa-calendar-alt" style="margin-right:5px"></i> Select Date</label>
+      <input type="date" id="bookDateInput">
+    </div>
+    <button class="btn btn-primary btn-lg btn-block" onclick="goToSeats()" style="margin-top:6px">Choose Seats <i class="fas fa-arrow-right"></i></button>
+  </div>
+  <div style="height:60px"></div>
+</section>
+
+<!-- ==================== SEAT SELECTION ==================== -->
+<section class="page" id="page-seats">
+  <div class="booking-header">
+    <h1>Choose Your Seats</h1>
+    <p>Tap on available seats to select them</p>
+  </div>
+  <div class="steps">
+    <div class="stp done"><div class="stp-n"><i class="fas fa-check" style="font-size:0.65rem"></i></div><span class="stp-t">Select</span></div>
+    <div class="stp-line g"></div>
+    <div class="stp now"><div class="stp-n">2</div><span class="stp-t">Seats</span></div>
+    <div class="stp-line d"></div>
+    <div class="stp later"><div class="stp-n">3</div><span class="stp-t">Confirm</span></div>
+  </div>
+  <div class="seat-layout">
+    <div class="seat-area">
+      <div class="screen-glow"></div>
+      <div class="screen-lbl">Screen</div>
+      <div id="seatMap"></div>
+      <div class="seat-legend">
+        <div class="seat-legend-item"><div class="seat-legend-dot sld-avail"></div> Available</div>
+        <div class="seat-legend-item"><div class="seat-legend-dot sld-sel"></div> Selected</div>
+        <div class="seat-legend-item"><div class="seat-legend-dot sld-taken"></div> Sold</div>
+      </div>
+    </div>
+    <div class="book-summary">
+      <h3><i class="fas fa-receipt"></i> Booking Summary</h3>
+      <div class="bs-row"><span class="l">Movie</span><span class="v" id="bsMovie">—</span></div>
+      <div class="bs-row"><span class="l">Date</span><span class="v" id="bsDate">—</span></div>
+      <div class="bs-row"><span class="l">Tickets</span><span class="v" id="bsCount">0</span></div>
+      <div class="bs-total"><span>Total</span><span class="amt">₹<span id="bsTotal">0</span></span></div>
+      <div class="bs-seats" id="bsSeatsBox" style="display:none">
+        <div class="bs-seats-title">Selected Seats</div>
+        <div class="bs-seat-chips" id="bsChips"></div>
+      </div>
+      <button class="btn btn-primary btn-lg btn-block" id="bookNowBtn" onclick="confirmBooking()" disabled style="margin-top:16px"><i class="fas fa-ticket-alt"></i> Book Now</button>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SUCCESS ==================== -->
+<section class="page" id="page-success"></section>
+
+<!-- ==================== LOGIN ==================== -->
+<section class="page" id="page-login">
+  <div class="auth-page">
+    <div class="auth-card">
+      <div class="auth-icon auth-icon-red"><i class="fas fa-user"></i></div>
+      <h2>Welcome Back</h2>
+      <p class="sub">Sign in to continue to CineVerse</p>
+      <div class="auth-fg">
+        <label>Username</label>
+        <div class="auth-input-wrap"><input type="text" class="auth-input" id="loginUser" placeholder="Enter your username"><i class="fas fa-user"></i></div>
+      </div>
+      <div class="auth-fg">
+        <label>Password</label>
+        <div class="auth-input-wrap"><input type="password" class="auth-input" id="loginPass" placeholder="Enter your password"><i class="fas fa-lock"></i></div>
+      </div>
+      <div id="loginMsg" style="color:var(--crimson);font-size:0.82rem;margin-bottom:10px;text-align:center"></div>
+      <button class="auth-submit" onclick="doLogin()">Sign In</button>
+      <div class="auth-footer">Don't have an account? <a href="#" onclick="navigate('signup');return false">Sign Up</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SIGNUP ==================== -->
+<section class="page" id="page-signup">
+  <div class="auth-page">
+    <div class="auth-card">
+      <div class="auth-icon auth-icon-gold"><i class="fas fa-film"></i></div>
+      <h2>Join CineVerse</h2>
+      <p class="sub">Create your account and start booking</p>
+      <div class="auth-fg">
+        <label>Username</label>
+        <div class="auth-input-wrap"><input type="text" class="auth-input" id="signupUser" placeholder="Choose a username"><i class="fas fa-user"></i></div>
+      </div>
+      <div class="auth-fg">
+        <label>Email</label>
+        <div class="auth-input-wrap"><input type="email" class="auth-input" id="signupEmail" placeholder="you@example.com"><i class="fas fa-envelope"></i></div>
+      </div>
+      <div class="auth-fg">
+        <label>Password</label>
+        <div class="auth-input-wrap"><input type="password" class="auth-input" id="signupPass" placeholder="Create a password" oninput="checkPw(this.value)"><i class="fas fa-lock"></i></div>
+        <div class="pw-bar"><div class="pw-bar-fill" id="pwBar"></div></div>
+      </div>
+      <div class="auth-fg">
+        <label>Confirm Password</label>
+        <div class="auth-input-wrap"><input type="password" class="auth-input" id="signupPassConfirm" placeholder="Confirm your password"><i class="fas fa-shield-halved"></i></div>
+      </div>
+      <div id="signupMsg" style="color:var(--crimson);font-size:0.82rem;margin-bottom:10px;text-align:center"></div>
+      <button class="auth-submit" style="background:linear-gradient(135deg,var(--amber),#cc8820);color:var(--noir);box-shadow:0 4px 18px rgba(232,168,56,0.3)" onclick="doSignup()">Create Account</button>
+      <div class="auth-footer">Already have an account? <a href="#" onclick="navigate('login');return false">Sign In</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FOOTER TEMPLATE (cloned into pages) ==================== -->
+<template id="footerTpl">
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <div class="nav-brand" onclick="navigate('home')" style="cursor:pointer;margin-bottom:4px">
+            <div class="nav-logo"><i class="fas fa-film"></i></div>
+            <div class="nav-wordmark">Cine<em>Verse</em></div>
+          </div>
+          <p>Your premium destination for movie tickets and unforgettable cinematic experiences.</p>
+        </div>
+        <div class="footer-col"><h4>Explore</h4><ul><li><a href="#" onclick="navigate('home');return false">Home</a></li><li><a href="#" onclick="navigate('movies');return false">All Movies</a></li><li><a href="#" onclick="navigate('booking');return false">Book Tickets</a></li></ul></div>
+        <div class="footer-col"><h4>Company</h4><ul><li><a href="#">About Us</a></li><li><a href="#">Contact</a></li><li><a href="#">Careers</a></li></ul></div>
+        <div class="footer-col"><h4>Legal</h4><ul><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms of Service</a></li><li><a href="#">Cookie Policy</a></li></ul></div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 CineVerse. All rights reserved.</p>
+        <div class="footer-socials">
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</template>
+
+<!-- ==================== JAVASCRIPT ==================== -->
+<script>
+// ============================================================
+// MOVIE DATA
+// ============================================================
+const MOVIES = [
+  {id:1,name:"Tenet",lang:"English",date:"2020-12-04",cat:"UA",rating:82,genre:["Sci-Fi","Action","Thriller"],duration:"2h 30m",synopsis:"Armed with only one word — Tenet — and fighting for the survival of the entire world, the Protagonist journeys through a twilight world of international espionage on a mission that will unfold in something beyond real time.",showtime:"7:00 PM",poster:"media/tenet.jpg",backdrop:"media/tenet-final-cover.jpg",cast:[{name:"John David Washington",img:"media/john-david-washington_MytADK0.jpg"},{name:"Robert Pattinson",img:"media/robert-pattinson.jpg"},{name:"Elizabeth Debicki",img:"media/elizabeth-debicki.jpg"},{name:"Kenneth Branagh",img:"media/kenneth-branagh_6HlQR7Y.jpg"}]},
+  {id:2,name:"Wonder Woman 1984",lang:"English",date:"2020-12-16",cat:"UA",rating:78,genre:["Action","Adventure","Fantasy"],duration:"2h 31m",synopsis:"Wonder Woman comes into conflict with the Soviet Union during the Cold War in the 1980s and finds a formidable foe by the name of the Cheetah.",showtime:"4:30 PM",poster:"media/Wonder_Woman_1984.png",backdrop:"media/wonder_woman-cover.jpg",cast:[{name:"Gal Gadot",img:"media/gal1.jpg"},{name:"Chris Pine",img:"media/Chris_Pine.jpg"},{name:"Pedro Pascal",img:"media/Pedro-pascal.jpg"},{name:"Kristen Wiig",img:"media/lilly-aspell.jpg"}]},
+  {id:3,name:"Gully Boy",lang:"Hindi",date:"2019-02-14",cat:"UA",rating:88,genre:["Drama","Musical"],duration:"2h 34m",synopsis:"A coming-of-age story based on the lives of Mumbai street rappers Naezy and Divine, as Murad pursues his dream of becoming a rapper against all odds.",showtime:"6:00 PM",poster:"media/gully-boy.jpg",backdrop:"media/gully-boy-cover.jpg",cast:[{name:"Ranveer Singh",img:"media/ranveer-singh.jpg"},{name:"Alia Bhatt",img:"media/alia-bhatt.jpg"},{name:"Siddhant Chaturvedi",img:"media/siddhant-chaturvedi.jpg"},{name:"Kalki Koechlin",img:"media/kalki-yjhd.jpg"}]},
+  {id:4,name:"Yeh Jawaani Hai Deewani",lang:"Hindi",date:"2013-05-31",cat:"U",rating:85,genre:["Romance","Comedy","Drama"],duration:"2h 40m",synopsis:"Kabir Thapar is a free-spirited wanderer who wants to travel the world, while Naina Talwar is a studious and shy medical student. Their paths cross on a trekking trip.",showtime:"3:00 PM",poster:"media/yjhd.jpg",backdrop:"media/yeh-jawaani-hai-deewani-cover.jpg",cast:[{name:"Ranbir Kapoor",img:"media/ranbir_0TgfREb.jpg"},{name:"Deepika Padukone",img:"media/deepika-padukone.jpg"},{name:"Aditya Roy Kapur",img:"media/aditya-roy-kapoor.jpg"},{name:"Kalki Koechlin",img:"media/kalki-koechlin.jpg"}]},
+  {id:5,name:"Uri: The Surgical Strike",lang:"Hindi",date:"2019-01-11",cat:"UA",rating:90,genre:["Action","War","Drama"],duration:"2h 18m",synopsis:"Indian army special forces execute a covert operation, avenging the killing of fellow soldiers at their base by a militant group.",showtime:"9:00 PM",poster:"media/uri.jpg",backdrop:"media/uri-final.jpg",cast:[{name:"Vicky Kaushal",img:"media/vicky_uri_tQOXG4z.jpeg"},{name:"Yami Gautam",img:"media/yami-gautam.jpg"},{name:"Paresh Rawal",img:"media/Paresh-Rawal-Header.jpg"},{name:"Rajit Kapur",img:"media/Kriti-Kulhari.jpg"}]},
+  {id:6,name:"Ludo",lang:"Hindi",date:"2020-11-12",cat:"UA",rating:76,genre:["Comedy","Crime","Drama"],duration:"2h 29m",synopsis:"Four wildly different stories — connected by a red bag — unfold in a chaotic world of crime, love, and absurdity in this dark comedy anthology.",showtime:"8:30 PM",poster:"media/ludo-1.jpg",backdrop:"media/Ludo-Movie-cover.jpg",cast:[{name:"Abhishek Bachchan",img:"media/abhishekh-bachchan.jpg"},{name:"Rajkummar Rao",img:"media/rajkumar-rao.jpg"},{name:"Pankaj Tripathi",img:"media/pankaj-tripathi.jpg"},{name:"Aditya Roy Kapur",img:"media/aditya-roy-kapoor_5Jl0QHK.jpg"}]}
+];
+
+const SEAT_MAP = [
+  {row:'A',seats:10,type:'normal'},
+  {row:'B',seats:10,type:'normal'},
+  {row:'',seats:0,type:'gap'},
+  {row:'C',seats:10,type:'normal'},
+  {row:'D',seats:10,type:'normal'},
+  {row:'E',seats:10,type:'normal'},
+  {row:'',seats:0,type:'gap'},
+  {row:'F',seats:10,type:'premium'},
+  {row:'G',seats:10,type:'premium'},
+];
+const PRICE = 100;
+
+// ============================================================
+// STATE
+// ============================================================
+let currentPage = 'home';
+let currentUser = JSON.parse(localStorage.getItem('cv_user')) || null;
+let bookings = JSON.parse(localStorage.getItem('cv_bookings')) || [];
+let selectedMovie = null;
+let selectedDate = '';
+let selectedSeats = [];
+
+// ============================================================
+// NAVIGATION
+// ============================================================
+function navigate(page, data) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const el = document.getElementById('page-' + page);
+  if (el) { el.classList.add('active'); window.scrollTo(0, 0); }
+  currentPage = page;
+  // Update nav active
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.classList.toggle('active', a.dataset.page === page);
+  });
+  // Page-specific init
+  if (page === 'movies') renderMovies();
+  if (page === 'detail') renderDetail(data);
+  if (page === 'booking') renderBookingForm();
+  if (page === 'seats') renderSeats();
+  if (page === 'success') renderSuccess(data);
+  updateNav();
+}
+
+function updateNav() {
+  const r = document.getElementById('navRight');
+  if (currentUser) {
+    r.innerHTML = `<div class="nav-user"><div class="nav-avatar">${currentUser.username[0].toUpperCase()}</div>${currentUser.username}</div><button class="btn btn-ghost" style="font-size:0.78rem;padding:7px 14px" onclick="doLogout()"><i class="fas fa-sign-out-alt"></i> Logout</button>`;
+  } else {
+    r.innerHTML = `<button class="btn btn-ghost" style="font-size:0.78rem;padding:7px 14px" onclick="navigate('login')">Sign In</button><button class="btn btn-primary" style="font-size:0.78rem;padding:7px 14px" onclick="navigate('signup')">Sign Up</button>`;
+  }
+}
+
+// ============================================================
+// HOME
+// ============================================================
+function initHome() {
+  const fan = document.getElementById('posterFan');
+  fan.innerHTML = MOVIES.slice(0, 3).map(m => `<div class="card"><img src="${m.poster}" alt="${m.name}"></div>`).join('');
+  // Clone footer into pages
+  ['homeFooter','moviesFooter'].forEach(id => {
+    const tpl = document.getElementById('footerTpl');
+    document.getElementById(id).innerHTML = '';
+    document.getElementById(id).appendChild(tpl.content.cloneNode(true));
+  });
+}
+
+// ============================================================
+// MOVIES
+// ============================================================
+let activeFilter = 'All';
+function renderMovies() {
+  const genres = ['All', ...new Set(MOVIES.flatMap(m => m.genre))];
+  const chips = document.getElementById('filterChips');
+  chips.innerHTML = genres.map(g => `<button class="chip ${g===activeFilter?'active':''}" onclick="filterMovies('${g}')">${g}</button>`).join('');
+  const filtered = activeFilter === 'All' ? MOVIES : MOVIES.filter(m => m.genre.includes(activeFilter));
+  document.getElementById('moviesCountNum').textContent = filtered.length;
+  document.getElementById('moviesGrid').innerHTML = filtered.map(m => `
+    <div class="movie-card" onclick="navigate('detail',${m.id})">
+      <div class="movie-card-img">
+        <img src="${m.poster}" alt="${m.name}" loading="lazy">
+        <div class="movie-card-badge"><span class="tag tag-red">${m.cat}</span></div>
+        <div class="movie-card-rating"><i class="fas fa-star"></i> ${m.rating}%</div>
+        <div class="movie-card-play"><i class="fas fa-play"></i></div>
+      </div>
+      <div class="movie-card-info">
+        <div class="movie-card-title">${m.name}</div>
+        <div class="movie-card-meta"><span>${m.lang}</span><span class="sep"></span><span>${m.duration}</span><span class="sep"></span><span>${m.genre[0]}</span></div>
+      </div>
+    </div>
+  `).join('');
+}
+function filterMovies(g) { activeFilter = g; renderMovies(); }
+
+// ============================================================
+// DETAIL
+// ============================================================
+function renderDetail(id) {
+  const m = MOVIES.find(x => x.id === id);
+  if (!m) return;
+  const others = MOVIES.filter(x => x.id !== id);
+  document.getElementById('page-detail').innerHTML = `
+    <div class="detail-hero">
+      <div class="detail-bg"><img src="${m.backdrop}" alt="${m.name}"></div>
+      <div class="detail-content">
+        <div class="detail-poster"><img src="${m.poster}" alt="${m.name}"></div>
+        <div class="detail-info">
+          <div style="display:flex;gap:7px;margin-bottom:10px"><span class="tag tag-red">${m.cat}</span><span class="tag tag-gold">${m.lang}</span></div>
+          <h1>${m.name}</h1>
+          <div class="detail-meta">
+            <div class="detail-meta-item"><i class="far fa-calendar-alt"></i> ${m.date}</div>
+            <div class="detail-meta-item"><i class="far fa-clock"></i> ${m.duration}</div>
+            <div class="detail-meta-item"><i class="fas fa-globe"></i> ${m.lang}</div>
+          </div>
+          <div class="detail-genres">${m.genre.map(g=>`<span class="genre-pill">${g}</span>`).join('')}</div>
+          <div class="detail-rating-row">
+            <div class="rating-ring" style="--pct:${m.rating}"><div class="rating-ring-inner">${m.rating}%</div></div>
+            <div><div style="font-weight:600;font-size:0.9rem">User Score</div><div class="rating-text">Based on audience ratings</div></div>
+          </div>
+        </div>
+        <div class="detail-actions">
+          <button class="btn btn-outline btn-lg" onclick="window.open('https://youtube.com','_blank')"><i class="fas fa-play"></i> Watch Trailer</button>
+          <button class="btn btn-primary btn-lg" style="width:100%" onclick="startBooking(${m.id})"><i class="fas fa-ticket-alt"></i> Book Tickets</button>
+        </div>
+      </div>
+    </div>
+    <div class="detail-body">
+      <div>
+        <div class="detail-section"><div class="detail-section-title">Synopsis</div><p class="synopsis">${m.synopsis}</p></div>
+        <div class="detail-section"><div class="detail-section-title">Cast</div><div class="cast-scroll">${m.cast.map(c=>`<div class="cast-item"><div class="cast-img"><img src="${c.img}" alt="${c.name}" loading="lazy"></div><div class="cast-name">${c.name}</div></div>`).join('')}</div></div>
+        ${others.length?`<div class="detail-section"><div class="detail-section-title">You Might Also Like</div><div class="also-scroll">${others.map(o=>`<div class="also-item" onclick="navigate('detail',${o.id})"><div class="also-item-img"><img src="${o.poster}" alt="${o.name}" loading="lazy"></div><div class="also-item-title">${o.name}</div><div class="also-item-meta">${o.lang} · <i class="fas fa-star" style="color:var(--amber);font-size:0.55rem"></i> ${o.rating}%</div></div>`).join('')}</div></div>`:''}
+      </div>
+      <div>
+        <div class="book-card">
+          <h3>Book This Movie</h3>
+          <p class="book-card-sub">Select showtime and book your seats.</p>
+          <div class="book-card-row"><span class="lbl">Showtime</span><span class="val">${m.showtime}</span></div>
+          <div class="book-card-price"><span class="lbl">Starting from</span><span class="val">₹${PRICE}</span></div>
+          <button class="btn btn-primary btn-lg btn-block" style="margin-top:18px" onclick="startBooking(${m.id})"><i class="fas fa-ticket-alt"></i> Book Tickets</button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+// ============================================================
+// BOOKING FORM
+// ============================================================
+function renderBookingForm() {
+  const sel = document.getElementById('bookMovieSelect');
+  sel.innerHTML = MOVIES.map(m => `<option value="${m.id}" ${selectedMovie&&selectedMovie.id===m.id?'selected':''}>${m.name} — ${m.showtime}</option>`).join('');
+  document.getElementById('bookDateInput').min = new Date().toISOString().split('T')[0];
+  if(selectedDate) document.getElementById('bookDateInput').value = selectedDate;
+}
+function startBooking(id) {
+  if (!currentUser) { navigate('login'); return; }
+  selectedMovie = MOVIES.find(m => m.id === id);
+  navigate('booking');
+}
+function goToSeats() {
+  if (!currentUser) { navigate('login'); return; }
+  const movieId = parseInt(document.getElementById('bookMovieSelect').value);
+  selectedMovie = MOVIES.find(m => m.id === movieId);
+  selectedDate = document.getElementById('bookDateInput').value;
+  if (!selectedDate) { alert('Please select a date'); return; }
+  selectedSeats = [];
+  navigate('seats');
+}
+
+// ============================================================
+// SEAT SELECTION
+// ============================================================
+function renderSeats() {
+  document.getElementById('bsMovie').textContent = selectedMovie.name;
+  document.getElementById('bsDate').textContent = selectedDate;
+  document.getElementById('bsCount').textContent = '0';
+  document.getElementById('bsTotal').textContent = '0';
+  document.getElementById('bsSeatsBox').style.display = 'none';
+  document.getElementById('bookNowBtn').disabled = true;
+  selectedSeats = [];
+  // Get booked seats for this movie+date
+  const bookedIds = bookings.filter(b => b.movie === selectedMovie.name && b.date === selectedDate).map(b => b.seatId);
+  const map = document.getElementById('seatMap');
+  map.innerHTML = '';
+  SEAT_MAP.forEach(r => {
+    if (r.type === 'gap') { const gap = document.createElement('div'); gap.style.height = '12px'; map.appendChild(gap); return; }
+    const row = document.createElement('div');
+    row.className = 'seat-row';
+    row.innerHTML = `<div class="seat-row-label">${r.row}</div>`;
+    for (let i = 1; i <= r.seats; i++) {
+      const seatId = r.row + i;
+      const isTaken = bookedIds.includes(seatId);
+      const s = document.createElement('div');
+      s.className = 'seat ' + (isTaken ? 'taken' : 'avail');
+      s.textContent = i;
+      s.dataset.id = seatId;
+      if (!isTaken) s.onclick = () => toggleSeat(seatId, s);
+      row.appendChild(s);
+    }
+    map.appendChild(row);
+  });
+}
+function toggleSeat(id, el) {
+  if (selectedSeats.includes(id)) {
+    selectedSeats = selectedSeats.filter(s => s !== id);
+    el.className = 'seat avail';
+  } else {
+    selectedSeats.push(id);
+    el.className = 'seat sel';
+  }
+  document.getElementById('bsCount').textContent = selectedSeats.length;
+  document.getElementById('bsTotal').textContent = selectedSeats.length * PRICE;
+  const box = document.getElementById('bsSeatsBox');
+  const chips = document.getElementById('bsChips');
+  if (selectedSeats.length) {
+    box.style.display = 'block';
+    chips.innerHTML = selectedSeats.map(s => `<span class="bs-chip">${s}</span>`).join('');
+  } else { box.style.display = 'none'; }
+  document.getElementById('bookNowBtn').disabled = selectedSeats.length === 0;
+}
+
+// ============================================================
+// CONFIRM BOOKING
+// ============================================================
+function confirmBooking() {
+  if (!currentUser) { navigate('login'); return; }
+  if (!selectedSeats.length) return;
+  // Save bookings
+  selectedSeats.forEach(s => {
+    bookings.push({ movie: selectedMovie.name, date: selectedDate, seatId: s, user: currentUser.username, time: new Date().toISOString() });
+  });
+  localStorage.setItem('cv_bookings', JSON.stringify(bookings));
+  navigate('success', { movie: selectedMovie.name, date: selectedDate, seats: [...selectedSeats], total: selectedSeats.length * PRICE });
+}
+
+// ============================================================
+// SUCCESS
+// ============================================================
+function renderSuccess(data) {
+  document.getElementById('page-success').innerHTML = `
+    <div class="success-page">
+      <div class="success-wrap" style="animation:pageIn 0.5s var(--ease-out)">
+        <div class="success-icon"><i class="fas fa-check"></i></div>
+        <h1>Booking Confirmed!</h1>
+        <p>Your seats have been reserved successfully.</p>
+        <div class="ticket">
+          <div class="ticket-top">
+            <span class="tag tag-red">E-Ticket</span>
+            <div class="ticket-movie">${data.movie}</div>
+            <div class="ticket-grid">
+              <div><div class="ticket-field-lbl">Date</div><div class="ticket-field-val">${data.date}</div></div>
+              <div><div class="ticket-field-lbl">Tickets</div><div class="ticket-field-val">${data.seats.length}</div></div>
+              <div><div class="ticket-field-lbl">Screen</div><div class="ticket-field-val">Screen 1</div></div>
+              <div><div class="ticket-field-lbl">Format</div><div class="ticket-field-val">2D</div></div>
+            </div>
+          </div>
+          <div class="ticket-bottom">
+            <div class="ticket-seats-lbl">Your Seats</div>
+            <div class="ticket-seat-tags">${data.seats.map(s=>`<span class="ticket-seat-tag">${s}</span>`).join('')}</div>
+            <div class="ticket-total-row">
+              <span class="ticket-total-lbl">Total Paid</span>
+              <span class="ticket-total-val">₹${data.total}</span>
+            </div>
+          </div>
+        </div>
+        <div class="email-notice"><i class="fas fa-envelope-circle-check"></i> A confirmation has been saved to your account.</div>
+        <div class="success-btns">
+          <button class="btn btn-primary btn-lg" onclick="navigate('home')"><i class="fas fa-home"></i> Go Home</button>
+          <button class="btn btn-outline btn-lg" onclick="navigate('movies')"><i class="fas fa-film"></i> Browse Movies</button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+// ============================================================
+// AUTH
+// ============================================================
+function doLogin() {
+  const u = document.getElementById('loginUser').value.trim();
+  const p = document.getElementById('loginPass').value;
+  if (!u || !p) { document.getElementById('loginMsg').textContent = 'Please fill in all fields'; return; }
+  const users = JSON.parse(localStorage.getItem('cv_users') || '[]');
+  const found = users.find(x => x.username === u && x.password === p);
+  if (found) {
+    currentUser = found;
+    localStorage.setItem('cv_user', JSON.stringify(found));
+    document.getElementById('loginMsg').textContent = '';
+    navigate('home');
+  } else {
+    document.getElementById('loginMsg').textContent = 'Invalid username or password';
+  }
+}
+function doSignup() {
+  const u = document.getElementById('signupUser').value.trim();
+  const e = document.getElementById('signupEmail').value.trim();
+  const p = document.getElementById('signupPass').value;
+  const pc = document.getElementById('signupPassConfirm').value;
+  const msg = document.getElementById('signupMsg');
+  if (!u||!e||!p||!pc) { msg.textContent = 'Please fill in all fields'; return; }
+  if (p !== pc) { msg.textContent = 'Passwords do not match'; return; }
+  if (p.length < 4) { msg.textContent = 'Password must be at least 4 characters'; return; }
+  let users = JSON.parse(localStorage.getItem('cv_users') || '[]');
+  if (users.find(x => x.username === u)) { msg.textContent = 'Username already taken'; return; }
+  const user = { username: u, email: e, password: p };
+  users.push(user);
+  localStorage.setItem('cv_users', JSON.stringify(users));
+  currentUser = user;
+  localStorage.setItem('cv_user', JSON.stringify(user));
+  msg.textContent = '';
+  navigate('home');
+}
+function doLogout() {
+  currentUser = null;
+  localStorage.removeItem('cv_user');
+  navigate('home');
+}
+function checkPw(v) {
+  const bar = document.getElementById('pwBar');
+  let s = 0;
+  if (v.length >= 4) s++; if (v.length >= 8) s++; if (/[A-Z]/.test(v)) s++; if (/[0-9]/.test(v)) s++; if (/[^A-Za-z0-9]/.test(v)) s++;
+  bar.style.width = (s/5*100)+'%';
+  bar.style.background = ['#e2163b','#e2163b','#e8a838','#34d399','#34d399'][Math.min(s,4)];
+}
+
+// ============================================================
+// NAVBAR SCROLL
+// ============================================================
+window.addEventListener('scroll', () => {
+  document.getElementById('mainNav').classList.toggle('scrolled', window.scrollY > 30);
+});
+
+// ============================================================
+// INIT
+// ============================================================
+initHome();
+updateNav();
+</script>
+</body>
+</html>
